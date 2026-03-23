@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Providus Bank | AI Banking Assistant</title>
+    <meta name="description" content="Meet your future forward AI banking assistant from Providus Bank.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS styles -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="bg-gradient-spot"></div>
+    <div class="bg-gradient-spot-2"></div>
+    
+    <!-- Application Header -->
+    <header class="header slide-down">
+        <div class="header-container">
+            <a href="#" class="logo-link">
+                <!-- Using the copied Providus logo image -->
+                <img src="./logo.png" alt="Providus Bank Logo" class="logo">
+            </a>
+            <!-- Navigation removed to focus on AI Agent -->
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container hero-centered">
+            <!-- Top Text: Brief Introduction -->
+            <div class="hero-top fade-up" style="--delay: 0.1s">
+                <h1 class="hero-title-small">
+                    Your AI Banking <span class="text-accent">Companion</span>
+                </h1>
+                <p class="hero-subtitle-small">
+                    Experience personalized, 24/7 financial support with Providus Assistant.
+                </p>
+            </div>
+
+            <!-- Main Stage: D-ID Agent Container -->
+            <div class="agent-main-stage fade-up" style="--delay: 0.2s">
+                <div class="agent-wrapper glass-panel">
+                    <div class="agent-header">
+                        <div class="status-indicator">
+                            <span class="pulse-dot"></span> Providus AI Assistant Online & Ready
+                        </div>
+                        <div class="agent-actions">
+                            <button id="fullscreen-btn" class="icon-btn" aria-label="Toggle Fullscreen" onclick="toggleFullScreen()"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <!-- The specific ID where the D-ID agent will inject itself -->
+                    <div id="d-id-container" class="agent-viewport">
+                        <div class="agent-placeholder">Loading Providus Assistant...</div>
+                    </div>
+                    <div class="agent-footer">
+                        <div class="features-row-compact">
+                            <div class="feature-item-compact">
+                                <i class="fas fa-shield-alt"></i> Bank-Grade Security
+                            </div>
+                            <div class="feature-item-compact">
+                                <i class="fas fa-clock"></i> 24/7 Availability
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom scripts -->
+    <script src="./script.js?v=2"></script>
+    <script>
+        function toggleFullScreen() {
+            const wrapper = document.querySelector('.agent-wrapper');
+            const icon = document.querySelector('#fullscreen-btn i');
+            
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (wrapper.requestFullscreen) {
+                    wrapper.requestFullscreen().catch(err => console.error("Error making fullscreen:", err));
+                } else if (wrapper.webkitRequestFullscreen) {
+                    wrapper.webkitRequestFullscreen();
+                }
+                icon.classList.replace('fa-expand', 'fa-compress');
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+                icon.classList.replace('fa-compress', 'fa-expand');
+            }
+        }
+    </script>
+
+    <!-- D-ID Embed Script Provided by User -->
+    <script type="module"
+          src="https://agent.d-id.com/v2/index.js"
+          data-mode="full"
+          data-client-key="Z29vZ2xlLW9hdXRoMnwxMDAwNzMwOTA4NTUzMjcwNTA3MTE6bGdITm5VSlczRzJOSC1LQlIzQmRN"
+          data-agent-id="v2_agt_QwgVFxeo"
+          data-name="did-agent"
+          data-monitor="true"
+          data-target-id="d-id-container">
+    </script>
+</body>
+</html>
